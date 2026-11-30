@@ -728,6 +728,13 @@
 
 
 "use client";
+import dynamic from "next/dynamic";
+import HeroOverlay from "./components/HeroOverlay";
+
+const TechWorld = dynamic(() => import("./components/TechWorld"), {
+  ssr: false,
+});
+
 
 import Image from "next/image";
 import IntroLoader from "./components/introloader";

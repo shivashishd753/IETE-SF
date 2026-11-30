@@ -2146,9 +2146,8 @@ function GlowingIndiaMap() {
         </span>
         <span className="inline-flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full border border-white bg-emerald-300 shadow-[0_0_8px_3px_rgba(52,211,153,0.75)]" />
-          BIT Sindri · Home centre
+          BIT SINDRI
         </span>
-        <span>Click a marker to open its website or Google Maps in a new tab.</span>
       </div>
     </div>
   );

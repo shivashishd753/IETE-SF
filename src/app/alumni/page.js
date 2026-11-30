@@ -2449,7 +2449,7 @@ function AlumniDrum({ id, title, description, alumni, showRole = false }) {
     <section
       ref={sectionRef}
       id={id}
-      className="drum-section border-t border-white/[0.07]"
+      className="drum-section"
     >
       <div aria-hidden="true" className="starfield" />
 

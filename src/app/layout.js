@@ -29,6 +29,7 @@ export default function RootLayout({ children }) {
       className={`${manrope.variable} ${spaceGrotesk.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full antialiased">
+        <div id="iete-road-glyph-portal" className="techworld-svg-portal" />
         {children}
       </body>
     </html>
