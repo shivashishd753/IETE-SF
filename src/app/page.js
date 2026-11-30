@@ -736,7 +736,6 @@ const TechWorld = dynamic(() => import("./components/TechWorld"), {
 });
 
 
-import Image from "next/image";
 import IntroLoader from "./components/introloader";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
@@ -749,60 +748,40 @@ export default function Home() {
 
       <main
         id="home"
-        className="min-h-screen w-full overflow-x-clip bg-[#050812] text-white"
+        className="min-h-screen w-full overflow-x-clip bg-[#070B18] text-white"
       >
         <Navbar />
 
-        {/* Action Buttons */}
-        <div className="absolute left-1/2 top-[125px] z-40 mt-5 flex -translate-x-1/2 items-center gap-3 sm:gap-5">
-          {[
-            {
-              label: "Tech Udbhav",
-              href: "https://techudbhav.ietebit.com/",
-            },
-            {
-              label: "Join Us",
-              href: "https://iete-induction-26.vercel.app/",
-            },
-          ].map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-xl border border-white/10 bg-[#0B1120] px-4 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/40 sm:px-5"
-            >
-              <span className="h-2 w-2 animate-pulse rounded-full bg-sky-400" />
-              <span className="whitespace-nowrap text-sm font-semibold text-white">
-                {item.label}
-              </span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-slate-300 group-hover:text-sky-300">
-                ↗
-              </span>
-            </a>
-          ))}
-        </div>
+        <section className="techworld-hero" aria-label="IETE technology road">
+          <TechWorld />
+          <HeroOverlay />
+          <div className="techworld-fade" aria-hidden="true" />
+        </section>
 
-        {/* Hero */}
-        <section className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-5">
-
-          {/* Subtle logo illumination only */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[43%] h-[450px] w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/[0.06] blur-[120px] sm:h-[600px] sm:w-[600px]"
-          />
-
-          {/* 3D Logo */}
-          <div className="relative z-10 -translate-y-16 sm:-translate-y-20 lg:-translate-y-24">
-            <Image
-              src="/iete-3d.svg"
-              alt="IETE Students' Forum"
-              width={650}
-              height={650}
-              priority
-              className="h-auto w-[min(76vw,360px)] object-contain drop-shadow-[0_0_30px_rgba(37,99,235,0.16)] sm:w-[min(60vw,460px)] lg:w-[min(42vw,520px)]"
-            />
-          </div>
+        <section id="who-we-are" className="relative z-10 -mt-px bg-[#070B18] px-6 pb-16 pt-12 text-center sm:px-12 md:px-20">
+          <p className="text-xs font-semibold uppercase tracking-[0.5em] text-cyan-300/80">
+            Who We Are
+          </p>
+          <h2 className="mt-5 font-[var(--font-heading)] text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
+            Advancing Technology.
+            <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 bg-clip-text text-transparent">
+              Inspiring Innovation.
+            </span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
+            The Institution of Electronics and Telecommunication Engineers
+            (IETE), established in 1953, is a national professional body
+            promoting excellence in Electronics, Telecommunication and
+            Information Technology. At BIT Sindri, the IETE Students&apos; Forum
+            was established in 2007 to connect learning with hands-on
+            experience, collaboration and innovation.
+          </p>
+          <a
+            href="/about"
+            className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition-colors hover:text-white sm:text-base"
+          >
+            Discover Our Story <span aria-hidden="true">→</span>
+          </a>
         </section>
 
         {/* Weekly Segment */}
