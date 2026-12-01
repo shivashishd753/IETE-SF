@@ -36,7 +36,7 @@
 //   );
 // }
 
-
+import SmoothScroll from "./components/SmoothScroll";
 import { Geist_Mono, Space_Grotesk, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -112,7 +112,9 @@ export default function RootLayout({ children }) {
     }}
   />
 
+  <SmoothScroll>
   {children}
+  </SmoothScroll>
 </body>
     </html>
   );

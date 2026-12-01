@@ -1154,7 +1154,7 @@ h6 {
 
 html {
   background: #050812;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {
