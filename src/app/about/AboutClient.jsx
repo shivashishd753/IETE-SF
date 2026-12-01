@@ -1,13 +1,6 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import Navbar from "../components/navbar";
-import Footer from "../components/footer";
-import dynamic from "next/dynamic";
-import { Space_Grotesk, Manrope } from "next/font/google";
-
 import {
   Layers3,
   UsersRound,
@@ -21,6 +14,10 @@ import {
   AudioLines,
   Rocket,
 } from "lucide-react";
+import { Space_Grotesk, Manrope } from "next/font/google";
+import Navbar from "../components/navbar";
+import Footer from "../components/footer";
+import { useEffect, useRef, useState } from "react";
 
 /* ═══════════════════════════════════════════
    TYPOGRAPHY — matches the Members page

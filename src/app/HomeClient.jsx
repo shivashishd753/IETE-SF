@@ -38,9 +38,9 @@ export default function Home() {
         </section>
 
         {/* WHO WE ARE */}
-        <section
+        {/* <section
           id="who-we-are"
-          className="relative z-10 -mt-px scroll-mt-24 bg-[#070B18] px-6 pb-10 pt-12 text-center sm:px-12 md:px-20"
+          className="relative z-10 -mt-px bg-[#070B18] px-6 pb-16 pt-12 text-center sm:px-12 md:px-20"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.5em] text-cyan-300/80">
             Who We Are
@@ -69,12 +69,12 @@ export default function Home() {
             Discover Our Story
             <span aria-hidden="true">→</span>
           </a>
-        </section>
+        </section> */}
 
         {/* WEEKLY SEGMENT INTRO */}
         <section
           id="weekly-segment"
-          className="relative overflow-hidden bg-[#050812] px-6 pb-14 pt-16 sm:pb-20 sm:pt-24"
+          className="relative overflow-hidden bg-[#050812] px-6 pb-14 pt-24 sm:pb-20 sm:pt-32"
         >
           <div className="mx-auto max-w-6xl">
             <div className="flex flex-col items-center text-center">

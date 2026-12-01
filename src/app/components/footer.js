@@ -136,10 +136,10 @@ export default function Footer() {
               className="iete-footer-links"
               aria-label="Footer navigation"
             >
-              <a href="#home">Home</a>
-              <a href="#contact">Contact us</a>
-              <a href="#about">About us</a>
-              <a href="#events">Events</a>
+              <a href="/">Home</a>
+              <a href="/contact">Contact us</a>
+              <a href="/about">About us</a>
+              <a href="/events">Events</a>
             </nav>
           </div>
 
