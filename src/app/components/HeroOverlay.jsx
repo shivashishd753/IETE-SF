@@ -7,7 +7,7 @@ export default function HeroOverlay() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(true), 2400);
+    const timer = window.setTimeout(() => setVisible(true), 850);
     return () => window.clearTimeout(timer);
   }, []);
 

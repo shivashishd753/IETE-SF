@@ -1096,51 +1096,180 @@ h6 {
 
 
 /* IETE 3D technology road homepage */
-.techworld-hero { position: relative; width: 100%; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; background: #070B18; }
-.techworld-canvas-wrap { position: absolute; z-index: 1; inset: 0; }
-.techworld-canvas-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
-.techworld-svg-portal { position: absolute; z-index: 5; top: 0; left: 0; width: 100vw; height: 100svh; overflow: hidden; pointer-events: none; }
-.hero-overlay { position: absolute; z-index: 10; inset: 0; pointer-events: none; }
-.hero-logo-stage { position: absolute; top: 46%; left: 50%; display: grid; width: clamp(320px, 42vw, 540px); aspect-ratio: 1; place-items: center; transform: translate(-50%, -50%); opacity: 0; transition: opacity 1s ease; }
-.hero-overlay[data-visible="true"] .hero-logo-stage { opacity: 1; }
-.hero-3d-logo { position: relative; z-index: 2; display: block; width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 0 24px rgba(34, 211, 238, .28)) drop-shadow(0 14px 34px rgba(0, 0, 0, .5)); animation: roadLogoFloat 5s ease-in-out infinite; }
-.hero-logo-glow { position: absolute; z-index: 0; width: 48%; aspect-ratio: 1; border-radius: 50%; background: rgba(34, 211, 238, .16); filter: blur(48px); }
-.hero-logo-orbit { position: absolute; z-index: 1; width: 77%; height: 30%; border: 1px solid rgba(34, 211, 238, .32); border-radius: 50%; box-shadow: 0 0 22px rgba(14, 165, 233, .12), inset 0 0 18px rgba(14, 165, 233, .08); }
-.hero-logo-orbit-one { transform: rotate(-12deg); animation: logoOrbit 18s linear infinite; }
-.hero-logo-orbit-two { width: 69%; height: 39%; transform: rotate(48deg); animation: logoOrbit 24s linear infinite reverse; }
-.hero-logo-platform { position: absolute; bottom: 15%; width: 58%; height: 10%; border: 1px solid rgba(34, 211, 238, .42); border-radius: 50%; background: radial-gradient(ellipse, rgba(34, 211, 238, .12), transparent 68%); box-shadow: 0 0 26px rgba(14, 165, 233, .22); }
-.hero-scroll-hint { position: absolute; bottom: 2.8%; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 7px; color: #a4b5ca; font-size: 10px; font-weight: 700; letter-spacing: .22em; text-decoration: none; text-transform: uppercase; transform: translateX(-50%); transition: color .2s ease; pointer-events: auto; }
+.techworld-hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070B18;
+}
+
+.techworld-canvas-wrap {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.techworld-canvas-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.hero-overlay {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-logo-stage {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  display: grid;
+  width: clamp(320px, 42vw, 540px);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -47%) scale(.96);
+  filter: blur(12px);
+  opacity: 0;
+  transition:
+    opacity 1.55s cubic-bezier(.2, .7, .2, 1),
+    transform 1.55s cubic-bezier(.2, .7, .2, 1),
+    filter 1.55s ease;
+}
+
+.hero-overlay[data-visible="true"] .hero-logo-stage {
+  transform: translate(-50%, -50%) scale(1);
+  filter: blur(0);
+  opacity: 1;
+}
+
+.hero-3d-logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(34, 211, 238, .2)) drop-shadow(0 14px 34px rgba(0, 0, 0, .5));
+  animation: roadLogoFloat 5s ease-in-out infinite;
+}
+
+.hero-logo-glow {
+  position: absolute;
+  z-index: 0;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(34, 211, 238, .1);
+  filter: blur(48px);
+  animation: logoGlowPulse 4.8s ease-in-out infinite;
+}
+
+.hero-logo-orbit {
+  position: absolute;
+  z-index: 1;
+  width: 77%;
+  height: 30%;
+  border: 1px solid rgba(103, 205, 220, .22);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(14, 165, 233, .08), inset 0 0 18px rgba(14, 165, 233, .05);
+}
+
+.hero-logo-orbit-one {
+  transform: rotate(-12deg);
+  animation: logoOrbit 18s linear infinite;
+}
+
+.hero-logo-orbit-two {
+  width: 69%;
+  height: 39%;
+  transform: rotate(48deg);
+  animation: logoOrbit 24s linear infinite reverse;
+}
+
+.hero-logo-platform {
+  position: absolute;
+  bottom: 15%;
+  width: 58%;
+  height: 10%;
+  border: 1px solid rgba(103, 205, 220, .3);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(34, 211, 238, .08), transparent 68%);
+  box-shadow: 0 0 22px rgba(14, 165, 233, .14);
+  animation: logoPlatformPulse 4.2s ease-in-out infinite;
+}
+
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.8%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #a4b5ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: color .2s ease, opacity .7s ease, transform .7s ease;
+  pointer-events: auto;
+}
+
+.hero-overlay[data-visible="true"] .hero-scroll-hint {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  transition-delay: .4s;
+}
+
 .hero-scroll-hint:hover { color: #67e8f9; }
 .hero-scroll-arrow { color: #67e8f9; font-size: 18px; animation: heroScrollBounce 1.8s ease-in-out infinite; }
-.techworld-fade { position: absolute; z-index: 4; right: 0; bottom: 0; left: 0; height: clamp(140px, 25vh, 250px); pointer-events: none; background: linear-gradient(to bottom, transparent 0%, rgba(7, 11, 24, .72) 58%, #070B18 100%); }
-.road-glyph-wrap { position: relative; display: grid; width: 140px; height: 140px; place-items: center; color: #9deaf3; filter: drop-shadow(0 0 12px rgba(34, 211, 238, .38)); cursor: pointer; pointer-events: auto; }
-.road-glyph-halo { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: rgba(103, 205, 220, .46); stroke-width: 1; animation: roadGlyphSpin 22s linear infinite; }
-.road-glyph-halo circle + circle { stroke: rgba(103, 205, 220, .25); stroke-dasharray: 2 7; }
-.road-glyph-icon { display: grid; width: 82px; height: 82px; place-items: center; border: 1px solid rgba(103, 205, 220, .48); border-radius: 50%; background: radial-gradient(circle, rgba(14, 37, 54, .78), rgba(7, 14, 29, .58) 72%); box-shadow: 0 0 24px rgba(14, 165, 180, .16), inset 0 0 18px rgba(34, 211, 238, .09); transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease; }
-.road-glyph-icon svg { display: block; width: 54px; height: 54px; overflow: visible; }
-.tech-glyph-detail { opacity: var(--detail-opacity, 0); transition: opacity .45s ease; }
-.road-glyph-wrap:hover .road-glyph-icon { transform: scale(1.08); border-color: rgba(167, 243, 249, .8); box-shadow: 0 0 28px rgba(34, 211, 238, .28), inset 0 0 18px rgba(34, 211, 238, .12); }
-.road-glyph-wrap:focus-visible { outline: none; }
-.road-glyph-wrap:focus-visible .road-glyph-icon { border-color: #cffafe; box-shadow: 0 0 30px rgba(34, 211, 238, .4); }
-.road-glyph-tooltip { position: absolute; z-index: 4; bottom: -36px; left: 50%; display: flex; min-width: 168px; flex-direction: column; gap: 4px; padding: 8px 11px; border: 1px solid rgba(103, 205, 220, .3); border-radius: 8px; background: rgba(7, 14, 29, .94); box-shadow: 0 8px 24px rgba(0, 0, 0, .32); color: #e7fbff; opacity: 0; text-align: center; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; backdrop-filter: blur(8px); }
-.road-glyph-tooltip b { font-size: 10px; font-weight: 700; letter-spacing: .08em; }
-.road-glyph-tooltip small { color: #a0bac4; font-size: 9px; letter-spacing: .03em; }
-.road-glyph-wrap:hover .road-glyph-tooltip, .road-glyph-wrap:focus-visible .road-glyph-tooltip { opacity: 1; transform: translate(-50%, 0); }
+
+.techworld-fade {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: clamp(220px, 34vh, 340px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, rgba(7, 11, 24, .76) 52%, #070B18 100%);
+}
+
+#who-we-are { scroll-margin-top: 6rem; }
+
+#weekly-segment {
+  background: linear-gradient(180deg, #070B18 0%, #060a16 42%, #050812 240px);
+}
+
 @keyframes roadLogoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes logoOrbit { to { rotate: 360deg; } }
-@keyframes roadGlyphSpin { to { rotate: 360deg; } }
+@keyframes logoGlowPulse { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: .9; transform: scale(1.08); } }
+@keyframes logoPlatformPulse { 0%, 100% { opacity: .55; transform: scaleX(.94); } 50% { opacity: .95; transform: scaleX(1.04); } }
 @keyframes heroScrollBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
 @media (max-width: 760px) {
   .techworld-hero { min-height: 540px; }
   .hero-logo-stage { top: 46%; width: clamp(300px, 78vw, 400px); }
-  .road-glyph-wrap { width: 116px; height: 116px; }
-  .road-glyph-icon { width: 68px; height: 68px; }
-  .road-glyph-icon svg { width: 44px; height: 44px; }
-  .road-glyph-tooltip { min-width: 148px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero-3d-logo, .hero-logo-orbit, .road-glyph-halo, .hero-scroll-arrow { animation: none !important; }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-logo,
+  .hero-logo-orbit,
+  .hero-logo-glow,
+  .hero-logo-platform,
+  .hero-scroll-arrow { animation: none !important; }
+  .hero-logo-stage { transform: translate(-50%, -50%); filter: none; transition: none; }
+  .hero-scroll-hint { opacity: 1; transform: translate(-50%, 0); transition: none; }
+}
 
 /* =========================================
    IETE-SF — GLOBAL AMBIENT THEME
@@ -1225,4 +1354,4 @@ body::after {
     scroll-behavior: auto;
   }
 
-}}
+}

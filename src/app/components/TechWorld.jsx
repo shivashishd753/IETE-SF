@@ -2,7 +2,7 @@
 
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Html, Stars } from "@react-three/drei";
+import { Stars } from "@react-three/drei";
 import * as THREE from "three";
 
 /* ─── INFINITE GRID — scrolling ground ─── */
@@ -18,15 +18,12 @@ function InfiniteGrid({ speed }) {
 
   return (
     <group ref={ref}>
-      {[0, -20, -40, -60].map((z, i) => (
-        <gridHelper
-          key={i}
-          args={[200, 60, "#1e3a5f", "#0f2440"]}
-          position={[0, -2, z]}
-          material-opacity={0.18}
-          material-transparent
-        />
-      ))}
+      <gridHelper
+        args={[200, 60, "#285275", "#143252"]}
+        position={[0, -2, 0]}
+        material-opacity={0.22}
+        material-transparent
+      />
     </group>
   );
 }
@@ -40,9 +37,9 @@ function NeonRoad({ speed }) {
   const roadMat = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: new THREE.Color("#0ea5e9"),
+        color: new THREE.Color("#4e9fb4"),
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.48,
       }),
     []
   );
@@ -62,28 +59,28 @@ function NeonRoad({ speed }) {
 
   return (
     <group>
-      <mesh position={[0, -1.99, -86]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[7, 172]} />
-        <meshStandardMaterial color="#0b1223" metalness={0.05} roughness={0.88} />
+      <mesh position={[0, -2.04, -86]}>
+        <boxGeometry args={[9, 0.1, 172]} />
+        <meshStandardMaterial color="#101d31" metalness={0.16} roughness={0.62} />
       </mesh>
       <group ref={dashesRef}>
         {[-1.16, 1.16].map((x) => (
           <group key={x}>
             {Array.from({ length: 18 }, (_, i) => (
               <mesh key={i} position={[x, -1.975, 8 - i * 10]} rotation={[-Math.PI / 2, 0, 0]}>
-                <planeGeometry args={[0.075, 4.2]} />
-                <meshBasicMaterial color="#67e8f9" transparent opacity={0.68} />
+                <planeGeometry args={[0.07, 4]} />
+                <meshBasicMaterial color="#96cfd3" transparent opacity={Math.max(0.2, 0.62 - i * 0.022)} />
               </mesh>
             ))}
           </group>
         ))}
       </group>
-      <mesh ref={leftRef} position={[-3.5, -1.98, -100]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.06, 200]} />
+      <mesh ref={leftRef} position={[-4.32, -1.975, -100]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.055, 200]} />
         <primitive object={roadMat} attach="material" />
       </mesh>
-      <mesh ref={rightRef} position={[3.5, -1.98, -100]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[0.06, 200]} />
+      <mesh ref={rightRef} position={[4.32, -1.975, -100]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[0.055, 200]} />
         <primitive object={roadMat.clone()} attach="material" />
       </mesh>
     </group>
@@ -97,8 +94,10 @@ function Robot({ position, color = "#0ea5e9", scale = 1 }) {
 
   useFrame(({ clock }) => {
     if (ref.current) {
-      ref.current.position.y = baseY + Math.sin(clock.elapsedTime * 1.2 + position[0]) * 0.25;
-      ref.current.rotation.y = Math.sin(clock.elapsedTime * 0.4 + position[2]) * 0.2;
+      const phase = position[0] * 0.5 + position[2] * 0.08;
+      ref.current.position.y = baseY + Math.sin(clock.elapsedTime * 0.8 + phase) * 0.075;
+      ref.current.rotation.y = Math.sin(clock.elapsedTime * 0.25 + phase) * 0.12;
+      ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.35 + phase) * 0.018;
     }
   });
 
@@ -106,171 +105,28 @@ function Robot({ position, color = "#0ea5e9", scale = 1 }) {
     <group ref={ref} position={position} scale={scale}>
       <mesh position={[0, 0.7, 0]}>
         <boxGeometry args={[0.7, 0.9, 0.5]} />
-        <meshStandardMaterial color={color} metalness={0.7} roughness={0.25} />
+        <meshStandardMaterial color={color} metalness={0.42} roughness={0.42} />
       </mesh>
       <mesh position={[0, 1.45, 0]}>
         <boxGeometry args={[0.55, 0.45, 0.45]} />
-        <meshStandardMaterial color={color} metalness={0.8} roughness={0.2} />
+        <meshStandardMaterial color={color} metalness={0.5} roughness={0.38} />
       </mesh>
       <mesh position={[-0.13, 1.5, 0.24]}>
         <sphereGeometry args={[0.055, 8, 8]} />
-        <meshBasicMaterial color="#38bdf8" />
+        <meshBasicMaterial color="#a5eaf0" />
       </mesh>
       <mesh position={[0.13, 1.5, 0.24]}>
         <sphereGeometry args={[0.055, 8, 8]} />
-        <meshBasicMaterial color="#38bdf8" />
+        <meshBasicMaterial color="#a5eaf0" />
       </mesh>
       <mesh position={[0, 1.78, 0]}>
         <cylinderGeometry args={[0.015, 0.015, 0.3, 4]} />
-        <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.1} />
+        <meshStandardMaterial color="#7cabb7" metalness={0.55} roughness={0.34} />
       </mesh>
       <mesh position={[0, 1.98, 0]}>
         <sphereGeometry args={[0.045, 6, 6]} />
-        <meshBasicMaterial color="#f43f5e" />
+        <meshBasicMaterial color="#55c5d1" />
       </mesh>
-    </group>
-  );
-}
-
-function TechGlyph({ type }) {
-  const common = {
-    viewBox: "0 0 100 100",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.6,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true,
-  };
-
-  if (type === "iot") return (
-    <svg {...common}>
-      <circle cx="50" cy="50" r="13" />
-      <circle cx="50" cy="50" r="4" fill="currentColor" />
-      <path d="M50 37V22m13 28h15M50 63v15M37 50H22" />
-      <circle cx="50" cy="19" r="4" /><circle cx="81" cy="50" r="4" />
-      <circle cx="50" cy="81" r="4" /><circle cx="19" cy="50" r="4" />
-      <g className="tech-glyph-detail">
-        <path d="M34 31a23 23 0 0 1 32 0M28 25a31 31 0 0 1 44 0M66 69a23 23 0 0 1-32 0" />
-        <circle cx="50" cy="50" r="28" strokeDasharray="1 5" />
-      </g>
-    </svg>
-  );
-
-  if (type === "ai-ml") return (
-    <svg {...common}>
-      <path d="M50 18c-17 0-29 12-29 29 0 10 5 18 14 23v10h30V70c9-5 14-13 14-23 0-17-12-29-29-29Z" />
-      <path d="M50 31v34m-13-19 13 9 13-13m-24 24 11-7 11 7" />
-      <circle cx="50" cy="31" r="3" fill="currentColor" /><circle cx="37" cy="46" r="3" fill="currentColor" />
-      <circle cx="63" cy="42" r="3" fill="currentColor" />
-      <g className="tech-glyph-detail">
-        <circle cx="50" cy="56" r="3" fill="currentColor" /><circle cx="39" cy="65" r="3" fill="currentColor" />
-        <circle cx="61" cy="65" r="3" fill="currentColor" /><path d="M39 80h22m-18 7h14" />
-        <circle cx="50" cy="50" r="37" strokeDasharray="1 6" />
-      </g>
-    </svg>
-  );
-
-  if (type === "embedded") return (
-    <svg {...common}>
-      <rect x="28" y="28" width="44" height="44" rx="7" />
-      <rect x="40" y="40" width="20" height="20" rx="2" />
-      <path d="M39 14v14m22-14v14M39 72v14m22-14v14M14 39h14m-14 22h14m44-22h14M72 61h14" />
-      <circle cx="50" cy="50" r="3" fill="currentColor" />
-      <g className="tech-glyph-detail">
-        <path d="M32 50h8m20 0h8M50 32v8m0 20v8M34 34l6 6m20 20 6 6m0-32-6 6M40 60l-6 6" />
-        <circle cx="50" cy="50" r="15" strokeDasharray="1 4" />
-      </g>
-    </svg>
-  );
-
-  if (type === "web-dev") return (
-    <svg {...common}>
-      <path d="M37 31 19 50l18 19m26-38 18 19-18 19M57 25 43 75" />
-      <g className="tech-glyph-detail">
-        <rect x="12" y="17" width="76" height="66" rx="8" />
-        <path d="M12 31h76m-64-7h1m8 0h1m8 0h1" />
-        <path d="M29 43 23 50l6 7m42-14 6 7-6 7m-20-18-8 26" />
-      </g>
-    </svg>
-  );
-
-  if (type === "graphics-design") return (
-    <svg {...common}>
-      <path d="m25 69 5-17 34-34 18 18-34 34-17 5z" />
-      <path d="m59 25 18 18M30 52l18 18" />
-      <g className="tech-glyph-detail">
-        <circle cx="29" cy="29" r="8" /><rect x="63" y="63" width="17" height="17" rx="3" />
-        <path d="M21 80h31M17 44h12" />
-        <circle cx="50" cy="50" r="39" strokeDasharray="1 6" />
-      </g>
-    </svg>
-  );
-
-  return (
-    <svg {...common}>
-      <rect x="16" y="22" width="68" height="56" rx="7" />
-      <path d="m34 41 11 9-11 9m20 0h13" />
-      <g className="tech-glyph-detail">
-        <path d="M16 34h68m-57-6h1m8 0h1m8 0h1M28 69h44" />
-        <path d="m58 43 6 7-6 7m-12-7h18" />
-        <circle cx="72" cy="69" r="2" fill="currentColor" />
-      </g>
-    </svg>
-  );
-}
-
-function FloatingTechGlyph({ position, type, scale = 1, speed, delay = 0, glyphPortal }) {
-  const ref = useRef();
-  const detailRef = useRef();
-  const { camera, size } = useThree();
-  const baseY = position[1];
-
-  const details = {
-    iot: ["IoT", "Sensors · devices · connectivity"],
-    "ai-ml": ["AI / ML", "Models · data · intelligence"],
-    embedded: ["Embedded Systems", "Hardware · firmware · control"],
-    "web-dev": ["Web Development", "Interfaces · APIs · experiences"],
-    "graphics-design": ["Graphics Design", "Visuals · illustration · branding"],
-    cp: ["CP", "Algorithms · data structures · problem solving"],
-  }[type];
-
-  useFrame(({ clock }, delta) => {
-    if (!ref.current) return;
-    ref.current.position.x = position[0] * (size.width / size.height / 1.2);
-    ref.current.position.z += speed * 0.12 * delta;
-    if (ref.current.position.z > 8) ref.current.position.z = -78 - delay;
-    ref.current.position.y = baseY + Math.sin(clock.elapsedTime * 1.1 + delay) * 0.22;
-    ref.current.rotation.z = Math.sin(clock.elapsedTime * 0.55 + delay) * 0.07;
-    if (detailRef.current) {
-      const distance = ref.current.position.distanceTo(camera.position);
-      const detail = 1 - THREE.MathUtils.smoothstep(distance, 22, 58);
-      detailRef.current.style.setProperty("--detail-opacity", detail.toFixed(3));
-    }
-  });
-
-  return (
-    <group ref={ref} position={position} scale={scale}>
-      <Html portal={glyphPortal} center transform distanceFactor={18} sprite>
-        <div
-          ref={detailRef}
-          className="road-glyph-wrap"
-          role="group"
-          tabIndex={0}
-          aria-label={`${details[0]}. Hover for details.`}
-        >
-          <svg className="road-glyph-halo" viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="49" />
-            <circle cx="60" cy="60" r="39" />
-            <path d="M60 3v10m57 47h-10M60 117v-10M3 60h10" />
-          </svg>
-          <div className="road-glyph-icon"><TechGlyph type={type} /></div>
-          <span className="road-glyph-tooltip">
-            <b>{details[0]}</b>
-            <small>{details[1]}</small>
-          </span>
-        </div>
-      </Html>
     </group>
   );
 }
@@ -283,15 +139,15 @@ function TechTower({ position, height = 4, color = "#0c2440" }) {
     <group position={position}>
       <mesh position={[0, height / 2, 0]}>
         <boxGeometry args={[1.2, height, 1.2]} />
-        <meshStandardMaterial color={color} metalness={0.8} roughness={0.25} />
+      <meshStandardMaterial color={color} metalness={0.55} roughness={0.42} />
       </mesh>
       {Array.from({ length: rows }).map((_, i) => (
         <mesh key={i} position={[0.61, 0.6 + i * 0.9, 0]}>
           <planeGeometry args={[0.01, 0.25]} />
-          <meshBasicMaterial color={i % 2 === 0 ? "#0ea5e9" : "#22d3ee"} />
+          <meshBasicMaterial color="#4e9fb4" transparent opacity={0.68} />
         </mesh>
       ))}
-      <pointLight position={[0, height + 0.5, 0]} color="#0ea5e9" intensity={1.5} distance={5} />
+      <pointLight position={[0, height + 0.5, 0]} color="#2b9fb3" intensity={0.6} distance={4.5} />
     </group>
   );
 }
@@ -304,9 +160,9 @@ function DataParticles({ count = 150, speed }) {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color("#22d3ee"),
-      new THREE.Color("#0ea5e9"),
-      new THREE.Color("#38bdf8"),
+      new THREE.Color("#4ab7c2"),
+      new THREE.Color("#3489ad"),
+      new THREE.Color("#709fb8"),
     ];
     const sample = (index, channel) => {
       const value = Math.sin((index + 1) * 127.1 + (channel + 1) * 311.7) * 43758.5453;
@@ -331,8 +187,12 @@ function DataParticles({ count = 150, speed }) {
       arr[i * 3 + 2] += speed * delta;
       if (arr[i * 3 + 2] > 10) {
         arr[i * 3 + 2] = -100;
-        arr[i * 3] = (Math.random() - 0.5) * 50;
-        arr[i * 3 + 1] = Math.random() * 15 - 1;
+        const sample = (channel) => {
+          const seed = Math.sin((i + 1) * 127.1 + (channel + 1) * 311.7) * 43758.5453;
+          return seed - Math.floor(seed);
+        };
+        arr[i * 3] = (sample(0) - 0.5) * 50;
+        arr[i * 3 + 1] = sample(1) * 15 - 1;
       }
     }
     ref.current.geometry.attributes.position.needsUpdate = true;
@@ -344,7 +204,7 @@ function DataParticles({ count = 150, speed }) {
         <bufferAttribute attach="attributes-position" args={[positions, 3]} count={count} />
         <bufferAttribute attach="attributes-color" args={[colors, 3]} count={count} />
       </bufferGeometry>
-      <pointsMaterial size={0.1} vertexColors transparent opacity={0.7} sizeAttenuation depthWrite={false} />
+      <pointsMaterial size={0.075} vertexColors transparent opacity={0.48} sizeAttenuation depthWrite={false} />
     </points>
   );
 }
@@ -353,10 +213,10 @@ function DataParticles({ count = 150, speed }) {
 // useFrame is the R3F animation boundary; camera mutation here is intentional.
 /* eslint-disable react-hooks/immutability */
 function CameraRig() {
-  const { camera } = useThree();
+  const { camera, pointer } = useThree();
   const startTime = useRef(null);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     if (startTime.current === null) startTime.current = clock.elapsedTime;
     const elapsed = clock.elapsedTime - startTime.current;
     const dropPhase = THREE.MathUtils.clamp((elapsed - 0.4) / 2.2, 0, 1);
@@ -365,11 +225,18 @@ function CameraRig() {
       camera.position.y = THREE.MathUtils.lerp(25, 3, t);
       camera.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, -0.12, t);
     } else {
-      camera.position.y = 3 + Math.sin(clock.elapsedTime * 0.8) * 0.1;
+      const smooth = 1 - Math.exp(-delta * 1.8);
+      const targetY = 3 + pointer.y * 0.12 + Math.sin(clock.elapsedTime * 0.35) * 0.045;
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, smooth);
+      camera.position.x = THREE.MathUtils.lerp(
+        camera.position.x,
+        pointer.x * 0.28 + Math.sin(clock.elapsedTime * 0.18) * 0.1,
+        smooth
+      );
+      camera.position.z = THREE.MathUtils.lerp(camera.position.z, 5 + Math.sin(clock.elapsedTime * 0.22) * 0.06, smooth);
+      camera.rotation.y = THREE.MathUtils.lerp(camera.rotation.y, -pointer.x * 0.025, smooth);
       camera.rotation.x = -0.12;
     }
-    camera.position.z = 5;
-    camera.position.x = Math.sin(clock.elapsedTime * 0.25) * 0.3;
   });
 
   return null;
@@ -377,35 +244,26 @@ function CameraRig() {
 /* eslint-enable react-hooks/immutability */
 
 /* ─── SCENE ─── */
-function Scene({ speed, glyphPortal }) {
+function Scene({ speed }) {
   return (
     <>
       <CameraRig />
 
-      <ambientLight intensity={0.12} />
-      <directionalLight position={[8, 15, 5]} intensity={0.25} color="#93c5fd" />
+      <ambientLight intensity={0.18} />
+      <directionalLight position={[8, 15, 5]} intensity={0.55} color="#b3d4df" />
       <fog attach="fog" args={["#070B18", 20, 70]} />
 
-      <Stars radius={100} depth={60} count={2000} factor={2.5} saturation={0.2} fade speed={0.3} />
+      <Stars radius={100} depth={60} count={1500} factor={1.9} saturation={0.12} fade speed={0.16} />
 
       <InfiniteGrid speed={speed} />
       <NeonRoad speed={speed} />
-      <DataParticles count={180} speed={speed} />
-
-      {/* Floating SVG technology markers travel along both shoulders of the road. */}
-      <FloatingTechGlyph key="iot-near" position={[-9, 2, -14]} type="iot" speed={speed} delay={0} glyphPortal={glyphPortal} />
-      <FloatingTechGlyph key="ai-ml-mid" position={[12, 5, -24]} type="ai-ml" speed={speed} delay={8} glyphPortal={glyphPortal} />
-      <FloatingTechGlyph key="embedded-mid" position={[-17, 1.4, -35]} type="embedded" speed={speed} delay={16} glyphPortal={glyphPortal} />
-      <FloatingTechGlyph key="web-dev-far" position={[21, 7, -46]} type="web-dev" speed={speed} delay={24} glyphPortal={glyphPortal} />
-      <FloatingTechGlyph key="graphics-design-far" position={[-26, 2, -58]} type="graphics-design" speed={speed} delay={32} glyphPortal={glyphPortal} />
-      <FloatingTechGlyph key="cp-horizon" position={[30, 6, -68]} type="cp" speed={speed} delay={40} glyphPortal={glyphPortal} />
-
+      <DataParticles count={140} speed={speed} />
       {/* Robots */}
-      <Robot position={[-6, -1, -12]} color="#0ea5e9" scale={1} />
-      <Robot position={[7, -1, -22]} color="#06b6d4" scale={0.9} />
-      <Robot position={[-8, -1, -35]} color="#38bdf8" scale={1.1} />
-      <Robot position={[9, -1, -48]} color="#0284c7" scale={0.85} />
-      <Robot position={[-7, -1, -62]} color="#22d3ee" scale={1} />
+      <Robot position={[-6, -1, -12]} color="#167b99" scale={1} />
+      <Robot position={[7, -1, -22]} color="#1b718c" scale={0.9} />
+      <Robot position={[-8, -1, -35]} color="#286f91" scale={1.1} />
+      <Robot position={[9, -1, -48]} color="#216a83" scale={0.85} />
+      <Robot position={[-7, -1, -62]} color="#257f91" scale={1} />
 
       {/* Towers */}
       <TechTower position={[-11, -2, -18]} height={5} color="#0a1e33" />
@@ -416,9 +274,9 @@ function Scene({ speed, glyphPortal }) {
       <TechTower position={[11, -2, -78]} height={5} color="#0c2640" />
 
       {/* Ground */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.01, -40]}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.12, -40]}>
         <planeGeometry args={[200, 160]} />
-        <meshStandardMaterial color="#080d1a" metalness={0.05} roughness={0.9} transparent opacity={0.78} />
+        <meshStandardMaterial color="#080f1d" metalness={0.08} roughness={0.72} transparent opacity={0.7} />
       </mesh>
     </>
   );
@@ -426,14 +284,7 @@ function Scene({ speed, glyphPortal }) {
 
 /* ─── MAIN EXPORT ─── */
 export default function TechWorld() {
-  const glyphPortal = useMemo(() => ({
-    current: typeof document === "undefined"
-      ? null
-      : document.getElementById("iete-road-glyph-portal"),
-  }), []);
-  const speed = 10;
-
-  if (!glyphPortal.current) return null;
+  const speed = 12;
 
   return (
     <div className="techworld-canvas-wrap">
@@ -443,7 +294,7 @@ export default function TechWorld() {
         dpr={[1, 1.5]}
         style={{ background: "transparent" }}
       >
-        <Scene speed={speed} glyphPortal={glyphPortal} />
+        <Scene speed={speed} />
       </Canvas>
     </div>
   );
