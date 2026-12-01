@@ -727,93 +727,219 @@
 
 
 
-"use client";
-import dynamic from "next/dynamic";
-import HeroOverlay from "./components/HeroOverlay";
+// "use client";
+// import dynamic from "next/dynamic";
+// import HeroOverlay from "./components/HeroOverlay";
 
-const TechWorld = dynamic(() => import("./components/TechWorld"), {
-  ssr: false,
-});
+// const TechWorld = dynamic(() => import("./components/TechWorld"), {
+//   ssr: false,
+// });
 
 
-import IntroLoader from "./components/introloader";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
-import WeeklyCube from "./components/weeklycube";
+// import IntroLoader from "./components/introloader";
+// import Navbar from "./components/navbar";
+// import Footer from "./components/footer";
+// import WeeklyCube from "./components/weeklycube";
 
-export default function Home() {
-  return (
-    <>
-      <IntroLoader />
+// // console.log("IMPORT CHECK", {
+// //   IntroLoader,
+// //   Navbar,
+// //   Footer,
+// //   WeeklyCube,
+// //   Image,
+// // });
 
-      <main
-        id="home"
-        className="min-h-screen w-full overflow-x-clip bg-[#070B18] text-white"
-      >
-        <Navbar />
+// export default function Home() {
+// //   console.log("COMPONENT CHECK:", {
+// //   IntroLoader,
+// //   Navbar,
+// //   Footer,
+// //   WeeklyCube,
+// //   Image,
+// // });
+//   return (
+//     <>
+//       <IntroLoader />
 
-        <section className="techworld-hero" aria-label="IETE technology road">
-          <TechWorld />
-          <HeroOverlay />
-          <div className="techworld-fade" aria-hidden="true" />
-        </section>
+//       <main
+//         id="home"
+//         className="min-h-screen w-full overflow-x-clip bg-[#070B18] text-white"
+//       >
+//         <Navbar />
 
-        <section id="who-we-are" className="relative z-10 -mt-px bg-[#070B18] px-6 pb-16 pt-12 text-center sm:px-12 md:px-20">
-          <p className="text-xs font-semibold uppercase tracking-[0.5em] text-cyan-300/80">
-            Who We Are
-          </p>
-          <h2 className="mt-5 font-[var(--font-heading)] text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
-            Advancing Technology.
-            <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 bg-clip-text text-transparent">
-              Inspiring Innovation.
-            </span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
-            The Institution of Electronics and Telecommunication Engineers
-            (IETE), established in 1953, is a national professional body
-            promoting excellence in Electronics, Telecommunication and
-            Information Technology. At BIT Sindri, the IETE Students&apos; Forum
-            was established in 2007 to connect learning with hands-on
-            experience, collaboration and innovation.
-          </p>
-          <a
-            href="/about"
-            className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition-colors hover:text-white sm:text-base"
-          >
-            Discover Our Story <span aria-hidden="true">→</span>
-          </a>
-        </section>
 
-        {/* Weekly Segment */}
-        <section
-          id="weekly-segment"
-          className="relative w-full px-6 py-20 sm:py-28"
-        >
-          <div className="mx-auto w-full max-w-6xl text-center">
+//         <section className="techworld-hero" aria-label="IETE technology road">
+//           <TechWorld />
+//           <HeroOverlay />
+//           <div className="techworld-fade" aria-hidden="true" />
+//         </section>
 
-            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-cyan-300">
-              Discover · Learn · Grow
-            </p>
+//         <section id="who-we-are" className="relative z-10 -mt-px bg-[#070B18] px-6 pb-16 pt-12 text-center sm:px-12 md:px-20">
+//           <p className="text-xs font-semibold uppercase tracking-[0.5em] text-cyan-300/80">
+//             Who We Are
+//           </p>
+//           <h2 className="mt-5 font-[var(--font-heading)] text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
+//             Advancing Technology.
+//             <span className="mt-2 block bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 bg-clip-text text-transparent">
+//               Inspiring Innovation.
+//             </span>
+//           </h2>
+//           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base sm:leading-8">
+//             The Institution of Electronics and Telecommunication Engineers
+//             (IETE), established in 1953, is a national professional body
+//             promoting excellence in Electronics, Telecommunication and
+//             Information Technology. At BIT Sindri, the IETE Students&apos; Forum
+//             was established in 2007 to connect learning with hands-on
+//             experience, collaboration and innovation.
+//           </p>
+//           <a
+//             href="/about"
+//             className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition-colors hover:text-white sm:text-base"
+//           >
+//             Discover Our Story <span aria-hidden="true">→</span>
+// =======
+//         {/* HERO */}
+//         <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-5 pb-16 pt-40">
 
-            <h2 className="mt-5 text-3xl font-semibold tracking-wide text-white sm:text-5xl">
-              Weekly Segment
-            </h2>
+//           {/* Restrained background lighting */}
+//           <div
+//             aria-hidden="true"
+//             className="pointer-events-none absolute left-1/2 top-[43%] h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-500/[0.055] blur-[130px] sm:h-[680px] sm:w-[680px]"
+//           />
 
-            <div className="mx-auto mt-5 h-px w-20 bg-gradient-to-r from-transparent via-blue-400/60 to-transparent" />
+//           {/* Action buttons */}
+//           <div className="absolute left-1/2 top-[112px] z-40 flex -translate-x-1/2 items-center gap-2.5 sm:gap-4">
+//             {[
+//               {
+//                 label: "Tech Udbhav",
+//                 href: "https://techudbhav.ietebit.com/",
+//               },
+//               {
+//                 label: "Join Us",
+//                 href: "https://induction.ietebit.com/",
+//               },
+//             ].map((item) => (
+//               <a
+//                 key={item.label}
+//                 href={item.href}
+//                 target="_blank"
+//                 rel="noopener noreferrer"
+//                 className="group flex items-center gap-3 rounded-lg border border-white/[0.12] bg-[#0B1222]/90 px-3.5 py-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400/40 hover:bg-[#101B30] sm:px-5 sm:py-3"
+//               >
+//                 <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
 
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
-              Fresh ideas, technology insights, and knowledge worth sharing.
-            </p>
+//                 <span className="whitespace-nowrap text-xs font-medium tracking-wide text-slate-100 sm:text-sm">
+//                   {item.label}
+//                 </span>
 
-          </div>
-        </section>
+//                 <span className="text-sm text-slate-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-sky-300">
+//                   ↗
+//                 </span>
+//               </a>
+//             ))}
+//           </div>
 
-        {/* Remaining sections */}
-        <WeeklyCube />
+//           {/* Brand identity */}
+//           <div className="relative z-10 flex w-full flex-col items-center">
+//             <Image
+//               src="/iete-3d.svg"
+//               alt="IETE Students' Forum 3D emblem"
+//               width={700}
+//               height={700}
+//               priority
+//               className="h-auto w-[min(76vw,340px)] object-contain sm:w-[min(58vw,440px)] lg:w-[min(42vw,490px)]"
+//             />
 
-        <Footer />
+//             <div className="mt-[-12px] flex w-full flex-col items-center sm:mt-[-20px]">
+//               <Image
+//                 src="/iete-sf.svg"
+//                 alt="IETE Students' Forum"
+//                 width={1000}
+//                 height={300}
+//                 priority
+//                 className="h-auto w-[min(86vw,480px)] object-contain sm:w-[min(72vw,560px)] lg:w-[min(48vw,610px)]"
+//               />
 
-      </main>
-    </>
-  );
+//               <div className="mt-5 flex items-center gap-3">
+//                 <span className="h-px w-8 bg-blue-400/40 sm:w-12" />
+//                 <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-slate-400 sm:text-[11px] sm:tracking-[0.42em]">
+//                   BIT Sindri
+//                 </p>
+//                 <span className="h-px w-8 bg-blue-400/40 sm:w-12" />
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Scroll indicator */}
+//           <a
+//             href="#weekly-segment"
+//             className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[9px] font-medium uppercase tracking-[0.3em] text-slate-500 transition-colors hover:text-slate-300"
+//           >
+//             Explore
+//             <span className="h-8 w-px bg-gradient-to-b from-blue-400/70 to-transparent" />
+
+//           </a>
+//         </section>
+
+//         {/* WEEKLY SEGMENT INTRO */}
+//         <section
+//           id="weekly-segment"
+//           className="relative overflow-hidden px-6 pb-14 pt-24 sm:pb-20 sm:pt-32"
+//         >
+//           <div className="mx-auto max-w-6xl">
+//             <div className="flex flex-col items-center text-center">
+//               <div className="mb-5 flex items-center gap-3">
+//                 <span className="h-px w-7 bg-blue-400/60" />
+//                 <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-blue-300 sm:text-xs">
+//                   Discover · Learn · Grow
+//                 </p>
+//                 <span className="h-px w-7 bg-blue-400/60" />
+//               </div>
+
+//               <h1 className="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
+//                 Weekly Segment
+//               </h1>
+
+//               <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+//                 Fresh ideas, technology insights, and knowledge worth sharing.
+//                 Explore what keeps our community learning and creating.
+//               </p>
+//             </div>
+//           </div>
+//         </section>
+
+//         <WeeklyCube />
+
+//         <Footer />
+//       </main>
+//     </>
+//   );
+// }
+
+
+
+
+import HomeClient from "./HomeClient";
+
+export const metadata = {
+  title: {
+    absolute:
+      "IETE Students' Forum, BIT Sindri | Electronics & Telecommunication",
+  },
+
+  description:
+    "Welcome to the official website of IETE Students' Forum, BIT Sindri. Explore our activities, events, members, and initiatives in electronics and telecommunication engineering.",
+
+  alternates: {
+    canonical: "https://ietebit.com/",
+  },
+
+  robots: {
+    index: process.env.SEO_INDEXING_ENABLED === "true",
+    follow: true,
+  },
+};
+
+export default function HomePage() {
+  return <HomeClient />;
 }

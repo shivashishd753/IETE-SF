@@ -118,7 +118,7 @@ export default function Footer() {
             ))}
 
             <a
-              href="https://iete-induction-26.vercel.app/"
+              href="https://induction.ietebit.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="iete-join-footer"

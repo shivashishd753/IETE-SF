@@ -1094,6 +1094,7 @@ h6 {
   color: #55d8ff !important;
 }
 
+
 /* IETE 3D technology road homepage */
 .techworld-hero { position: relative; width: 100%; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; background: #070B18; }
 .techworld-canvas-wrap { position: absolute; z-index: 1; inset: 0; }
@@ -1139,4 +1140,89 @@ h6 {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-3d-logo, .hero-logo-orbit, .road-glyph-halo, .hero-scroll-arrow { animation: none !important; }
+
+
+/* =========================================
+   IETE-SF — GLOBAL AMBIENT THEME
+========================================= */
+
+:root {
+  --background: #050812;
+  --foreground: #e8eef9;
+  color-scheme: dark;
 }
+
+html {
+  background: #050812;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background: #050812 !important;
+  color: #e8eef9;
+  isolation: isolate;
+}
+
+/* Subtle animated blue atmosphere across the entire website */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 18% 25%,
+      rgba(30, 83, 160, 0.12),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 82% 65%,
+      rgba(14, 116, 144, 0.075),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(37, 99, 235, 0.07),
+      transparent 45%
+    );
+
+  opacity: 0.8;
+  animation: globalAmbient 28s ease-in-out infinite alternate;
+}
+
+/* Gentle movement — no distracting flashing */
+@keyframes globalAmbient {
+  0% {
+    transform: translate3d(-1%, -1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(1%, 1%, 0) scale(1.035);
+  }
+
+  100% {
+    transform: translate3d(-0.5%, 1.5%, 0) scale(1.015);
+  }
+}
+
+/* Consistent selection colour */
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+  color: #ffffff;
+}
+
+/* Accessible motion preference */
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+}}
