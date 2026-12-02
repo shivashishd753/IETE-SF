@@ -29,6 +29,29 @@ export default function HeroOverlay() {
         />
       </div>
 
+      <div className="hero-actions" aria-label="Featured links">
+        <a
+          className="hero-action hero-action-primary"
+          href="https://techudbhav.ietebit.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="hero-action-indicator" aria-hidden="true" />
+          <span>Tech Udbhav</span>
+          <span className="hero-action-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a
+          className="hero-action"
+          href="https://induction.ietebit.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="hero-action-indicator" aria-hidden="true" />
+          <span>Induction Form</span>
+          <span className="hero-action-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
       <a href="#who-we-are" className="hero-scroll-hint">
         <span>Scroll to explore</span>
         <span className="hero-scroll-arrow" aria-hidden="true">↓</span>

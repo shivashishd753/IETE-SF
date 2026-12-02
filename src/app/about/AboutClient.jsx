@@ -17,6 +17,7 @@ import {
 import { Space_Grotesk, Manrope } from "next/font/google";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import NetworkBackground from "../components/NetworkBackground";
 import { useEffect, useRef, useState } from "react";
 
 /* ═══════════════════════════════════════════
@@ -911,6 +912,8 @@ const faculty = [
               "radial-gradient(ellipse at center, black 0%, transparent 76%)",
           }}
         />
+
+        <NetworkBackground />
 
         <div className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center">
           <RevealGroup delay={100}>
