@@ -147,12 +147,12 @@ export default function LoginPage() {
                     Password
                   </label>
 
-                  <Link
+                  {/* <Link
                     href="/forgot-password"
                     className="text-sm font-medium text-cyan-400 transition hover:text-cyan-300"
                   >
                     Forgot password?
-                  </Link>
+                  </Link> */}
                 </div>
 
                 <div className="relative">
