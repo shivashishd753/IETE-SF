@@ -64,8 +64,13 @@ export const metadata = {
   description:
     "Official website of IETE Students' Forum, BIT Sindri. Discover our events, technical initiatives, innovations, student community and activities in electronics and technology.",
 
-  applicationName: "IETE Students' Forum, BIT Sindri",
+    applicationName: "IETE Students' Forum, BIT Sindri",
 
+ icons: {
+  icon: "/iete-favicon.png",
+  shortcut: "/iete-favicon.png",
+  apple: "/iete-favicon.png",
+},
   openGraph: {
     type: "website",
     locale: "en_IN",

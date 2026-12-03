@@ -894,7 +894,7 @@ export default function WeeklyCube() {
               className="h-1.5 w-1.5 rounded-full transition-colors duration-500"
               style={{ backgroundColor: accent }}
             />
-            EXPLORE THE FORUM
+            {/* EXPLORE THE FORUM */}
           </div>
 
           {/* CUBE */}

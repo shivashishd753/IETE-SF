@@ -5,12 +5,15 @@
   --foreground: #171717;
 }
 
-@theme inline {
+/* stylelint-disable at-rule-no-unknown */
+/* Tailwind CSS v4 directive; VS Code CSS validation does not recognize @theme. */
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
+/* stylelint-enable at-rule-no-unknown */
 
 @media (prefers-color-scheme: dark) {
   :root {
