@@ -37,6 +37,7 @@ export default function Home() {
           />
         </section>
 
+        
         {/* WHO WE ARE */}
         {/* <section
           id="who-we-are"

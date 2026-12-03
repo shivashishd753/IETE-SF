@@ -29,7 +29,7 @@ export default function HeroOverlay() {
         />
       </div>
 
-      <div className="hero-actions" aria-label="Featured links">
+      {/* <div className="hero-actions" aria-label="Featured links">
         <a
           className="hero-action hero-action-primary"
           href="https://techudbhav.ietebit.com/"
@@ -50,7 +50,7 @@ export default function HeroOverlay() {
           <span>Induction Form</span>
           <span className="hero-action-arrow" aria-hidden="true">↗</span>
         </a>
-      </div>
+      </div> */}
 
       <a href="#who-we-are" className="hero-scroll-hint">
         <span>Scroll to explore</span>
