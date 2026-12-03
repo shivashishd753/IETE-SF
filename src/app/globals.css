@@ -1209,22 +1209,15 @@ h6 {
 
 .hero-actions {
   position: absolute;
+  z-index: 12;
   bottom: 13%;
   left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  transform: translate(-50%, 8px);
-  opacity: 0;
-  transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+  transform: translateX(-50%);
   pointer-events: auto;
-}
-
-.hero-overlay[data-visible="true"] .hero-actions {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  transition-delay: .25s;
 }
 
 .hero-action {
@@ -1290,35 +1283,6 @@ h6 {
 
 .hero-action:hover .hero-action-arrow { color: #d2e5e7; transform: translate(1px, -1px); }
 
-.hero-scroll-hint {
-  position: absolute;
-  bottom: 2.8%;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  color: #a4b5ca;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .22em;
-  text-decoration: none;
-  text-transform: uppercase;
-  transform: translateX(-50%);
-  opacity: 0;
-  transition: color .2s ease, opacity .7s ease, transform .7s ease;
-  pointer-events: auto;
-}
-
-.hero-overlay[data-visible="true"] .hero-scroll-hint {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  transition-delay: .4s;
-}
-
-.hero-scroll-hint:hover { color: #67e8f9; }
-.hero-scroll-arrow { color: #67e8f9; font-size: 18px; animation: heroScrollBounce 1.8s ease-in-out infinite; }
-
 .techworld-fade {
   position: absolute;
   z-index: 4;
@@ -1340,7 +1304,6 @@ h6 {
 @keyframes logoOrbit { to { rotate: 360deg; } }
 @keyframes logoGlowPulse { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: .9; transform: scale(1.08); } }
 @keyframes logoPlatformPulse { 0%, 100% { opacity: .55; transform: scaleX(.94); } 50% { opacity: .95; transform: scaleX(1.04); } }
-@keyframes heroScrollBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes actionIndicatorBreath { 0%, 100% { opacity: .72; box-shadow: 0 0 4px rgba(120, 178, 189, .2); } 50% { opacity: 1; box-shadow: 0 0 6px rgba(120, 178, 189, .34); } }
 
 @media (max-width: 760px) {
@@ -1355,12 +1318,8 @@ h6 {
   .hero-logo-orbit,
   .hero-logo-glow,
   .hero-logo-platform,
-  .hero-actions,
-  .hero-action-indicator,
-  .hero-scroll-arrow { animation: none !important; }
+  .hero-action-indicator { animation: none !important; }
   .hero-logo-stage { transform: translate(-50%, -50%); filter: none; transition: none; }
-  .hero-actions { opacity: 1; transform: translate(-50%, 0); transition: none; }
-  .hero-scroll-hint { opacity: 1; transform: translate(-50%, 0); transition: none; }
 }
 
 /* =========================================

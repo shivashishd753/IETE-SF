@@ -967,6 +967,12 @@ export default function ContactPage() {
         @media (max-width: 900px) {
           .ct-hero { min-height: 110svh; padding: 135px 6vw 100px; }
           .ct-grid { grid-template-columns: 1fr; max-width: 560px; gap: 36px; }
+          .ct-left { display: contents; }
+          .ct-title { grid-row: 1; }
+          .ct-sub { grid-row: 2; }
+          .ct-form-wrap { grid-row: 3; padding-top: 0; }
+          .ct-cards { grid-row: 4; }
+          .ct-map-wrap { grid-row: 5; }
           .ct-watermark { font-size: clamp(58px, 15vw, 132px); }
           .ct-glow { width: 500px; height: 350px; }
         }
