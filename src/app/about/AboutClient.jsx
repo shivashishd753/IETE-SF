@@ -286,7 +286,7 @@ function NationalBodyInfoCard() {
           : "translate-y-8 opacity-0"
       }`}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0B0F16]/90 px-7 py-9 sm:px-11 sm:py-12">
+      <div className="relative overflow-hidden rounded-2xl border border-white/9 bg-[#0B0F16]/90 px-7 py-9 sm:px-11 sm:py-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -333,12 +333,12 @@ function NationalBodyInfoCard() {
 function ObjectiveCard({ icon, title, desc, index }) {
   return (
     <div
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B0F16]/90 p-8 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#829FC7]/40 hover:bg-[#101722] sm:p-9"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/8 bg-[#0B0F16]/90 p-8 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#829FC7]/40 hover:bg-[#101722] sm:p-9"
       style={{ transitionDelay: `${index * 30}ms` }}
     >
-      <div className="absolute inset-x-8 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-[#91AED8]/70 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+      <div className="absolute inset-x-8 top-0 h-px origin-left scale-x-0 bg-linear-to-r from-[#91AED8]/70 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
 
-      <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#8FAED8]/20 bg-[#8FAED8]/[0.07] text-[#AFC8EA] transition-all duration-300 group-hover:border-[#AFC8EA]/45 group-hover:bg-[#8FAED8]/[0.12]">
+      <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] border border-[#8FAED8]/20 bg-[#8FAED8]/[0.07] text-[#AFC8EA] transition-all duration-300 group-hover:border-[#AFC8EA]/45 group-hover:bg-[#8FAED8]/12">
         {icon}
       </div>
 
@@ -370,9 +370,9 @@ function InteractiveStatCard({
 }) {
   return (
     <div className="h-full">
-      <div className="group relative flex h-full min-h-[292px] flex-col rounded-2xl border border-white/[0.09] bg-gradient-to-br from-[#111923] to-[#0B0F15] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#829FC7]/40 sm:p-8">
+      <div className="group relative flex h-full min-h-73 flex-col rounded-2xl border border-white/9 bg-linear-to-br from-[#111923] to-[#0B0F15] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#829FC7]/40 sm:p-8">
         <div className="flex items-center gap-4">
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#8FAED8]/20 bg-[#8FAED8]/[0.06] text-[#AFC8EA] transition-colors duration-300 group-hover:border-[#AFC8EA]/40 group-hover:bg-[#8FAED8]/[0.12]">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#8FAED8]/20 bg-[#8FAED8]/6 text-[#AFC8EA] transition-colors duration-300 group-hover:border-[#AFC8EA]/40 group-hover:bg-[#8FAED8]/12">
             <Icon size={21} strokeWidth={1.6} />
           </div>
 
@@ -387,7 +387,7 @@ function InteractiveStatCard({
           </p>
         </div>
 
-        <div className="mt-auto min-h-[52px] border-t border-white/[0.08] pt-4">
+        <div className="mt-auto min-h-13 border-t border-white/8 pt-4">
           <p className="text-sm font-light leading-6 text-slate-400">
             {sublabel}
           </p>
@@ -539,7 +539,7 @@ function getLocationUrl(location) {
 function GlowingIndiaMap() {
   return (
     <div className="relative mx-auto w-full max-w-4xl">
-      <div className="relative aspect-[10/11] w-full">
+      <div className="relative aspect-10/11 w-full">
         <img
           src="/india-glowing-map-v2.svg"
           alt="Glowing map of India with IETE centre locations"
@@ -775,7 +775,7 @@ function PillarsSignal() {
     </span>
   </h2>
 
-  <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#91B2DF] to-transparent" />
+  <div className="mx-auto mt-5 h-px w-24 bg-linear-to-r from-transparent via-[#91B2DF] to-transparent" />
 </div>
       
 
@@ -919,14 +919,14 @@ const faculty = [
           <RevealGroup delay={100}>
             <h1 className={`${headingFont.className} text-6xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-8xl md:text-[8.5rem]`}>
               <span className="text-white">About </span>
-              <span className="bg-gradient-to-r from-white via-[#BBF2FF] to-[#00D6F4] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-white via-[#BBF2FF] to-[#00D6F4] bg-clip-text text-transparent">
                 IETE
               </span>
             </h1>
           </RevealGroup>
 
           <RevealGroup delay={200}>
-            <div className="mt-7 h-px w-20 bg-gradient-to-r from-transparent via-[#91B2DF] to-transparent sm:w-28" />
+            <div className="mt-7 h-px w-20 bg-linear-to-r from-transparent via-[#91B2DF] to-transparent sm:w-28" />
           </RevealGroup>
 
           <RevealGroup delay={300}>
@@ -951,7 +951,7 @@ const faculty = [
         <div className="relative z-10 mx-auto max-w-6xl">
           <RevealGroup>
             <div className="flex justify-center">
-              <span className={`${headingFont.className} inline-flex items-center gap-2 rounded-full border border-[#91B2DF]/25 bg-[#91B2DF]/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#B7CDED]`}>
+              <span className={`${headingFont.className} inline-flex items-center gap-2 rounded-full border border-[#91B2DF]/25 bg-[#91B2DF]/6 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#B7CDED]`}>
                 Our Parent Body
               </span>
             </div>
@@ -966,7 +966,7 @@ const faculty = [
           </RevealGroup>
 
           <RevealGroup delay={160}>
-            <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#91B2DF] to-transparent sm:w-36" />
+            <div className="mx-auto mt-5 h-px w-24 bg-linear-to-r from-transparent via-[#91B2DF] to-transparent sm:w-36" />
           </RevealGroup>
 
           <NationalBodyInfoCard />
@@ -994,7 +994,7 @@ const faculty = [
         <div className="relative z-10 mx-auto max-w-6xl">
           <RevealGroup>
             <div className="flex justify-center">
-              <span className={`${headingFont.className} inline-flex items-center gap-2 rounded-full border border-[#91B2DF]/25 bg-[#91B2DF]/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#B7CDED]`}>
+              <span className={`${headingFont.className} inline-flex items-center gap-2 rounded-full border border-[#91B2DF]/25 bg-[#91B2DF]/6 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.3em] text-[#B7CDED]`}>
                 <Layers3 size={14} />
                 Our Mission
               </span>
@@ -1017,7 +1017,7 @@ const faculty = [
           </RevealGroup>
 
           <RevealGroup delay={200}>
-            <div className="mx-auto mt-5 h-px w-24 bg-gradient-to-r from-transparent via-[#91B2DF]/70 to-transparent sm:w-36" />
+            <div className="mx-auto mt-5 h-px w-24 bg-linear-to-r from-transparent via-[#91B2DF]/70 to-transparent sm:w-36" />
           </RevealGroup>
 
           <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2">
@@ -1062,8 +1062,8 @@ const faculty = [
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7">
             {faculty.map((person, i) => (
               <RevealGroup key={person.name} delay={250 + i * 150}>
-                <div className="group relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0D121A] p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#91B2DF]/40 hover:bg-[#111720] sm:p-9">
-                  <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#91B2DF]/60 to-transparent" />
+                <div className="group relative overflow-hidden rounded-2xl border border-white/9 bg-[#0D121A] p-8 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#91B2DF]/40 hover:bg-[#111720] sm:p-9">
+                  <div className="absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-[#91B2DF]/60 to-transparent" />
 
                   {/* <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full border border-[#91B2DF]/25 bg-gradient-to-br from-[#263A56] to-[#111A29] text-[#C2D6F3] transition-colors duration-300 group-hover:from-[#304967] group-hover:to-[#17263A]">
                     <Users size={36} />

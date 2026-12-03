@@ -1224,7 +1224,7 @@ export default function MembersPage() {
       {/* HERO (unchanged) */}
       <section
         id="members-home"
-        className="relative isolate flex min-h-[100svh] w-full items-center justify-center overflow-hidden"
+        className="relative isolate flex min-h-svh w-full items-center justify-center overflow-hidden"
       >
         <NetworkBackground />
 
@@ -1242,7 +1242,7 @@ export default function MembersPage() {
           <h1 className="hero-reveal hero-delay-1 text-5xl font-black leading-[1.08] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
             OUR
             <br />
-            <span className="bg-gradient-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-white via-cyan-100 to-cyan-400 bg-clip-text text-transparent">
               MEMBERS
             </span>
           </h1>

@@ -59,24 +59,24 @@ function EventCard({ event, variant = "default" }) {
       className="block"
     >
       <article className="group overflow-hidden rounded-2xl border border-[#292E38] bg-[#11141A] transition-all duration-300 hover:-translate-y-1 hover:border-[#53617A]">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#171B23]">
+        <div className="relative aspect-4/5 overflow-hidden bg-[#171B23]">
           {event.image ? (
             <img
               src={event.image}
               alt={event.title}
               loading="lazy"
               className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-                variant === "past" ? "grayscale-[15%]" : ""
+                variant === "past" ? "grayscale-15" : ""
               }`}
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1B202A] to-[#101319]">
+            <div className="flex h-full w-full items-center justify-center bg-linear-to-br from-[#1B202A] to-[#101319]">
               <CalendarDays className="h-12 w-12 text-[#8192AF]/50" />
             </div>
           )}
 
           {/* IMAGE OVERLAY */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080A0F]/95 via-[#080A0F]/20 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#080A0F]/95 via-[#080A0F]/20 to-transparent" />
 
           {/* CATEGORY */}
           <span className="absolute left-4 top-4 rounded-lg border border-white/10 bg-[#0B0E14]/80 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#C0C9D8] backdrop-blur-sm">
@@ -356,7 +356,7 @@ export default function EventsPage() {
 
       <section
         id="featured-live"
-        className="relative flex min-h-[100svh] items-end overflow-hidden border-b border-white/[0.08]"
+        className="relative flex min-h-svh items-end overflow-hidden border-b border-white/8"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
@@ -378,12 +378,12 @@ export default function EventsPage() {
         {/* DARKENED VIDEO LAYERS */}
         <div className="absolute inset-0 bg-[#090B10]/50" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#090B10]/95 via-[#090B10]/65 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-[#090B10]/95 via-[#090B10]/65 to-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090B10] via-transparent to-[#090B10]/40" />
+        <div className="absolute inset-0 bg-linear-to-t from-[#090B10] via-transparent to-[#090B10]/40" />
 
         {/* SUBTLE NAVY TONE */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#172131]/15 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-br from-[#172131]/15 via-transparent to-transparent" />
 
         {/* HERO CONTENT */}
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-28 pt-40 sm:px-10 md:pb-32">
@@ -602,7 +602,7 @@ export default function EventsPage() {
                     className={`rounded-lg border px-5 py-3 text-xs font-semibold transition-colors duration-300 sm:px-8 sm:text-sm ${
                       isActive
                         ? "border-[#52617B]/50 bg-[#202A39] text-[#DCE3EE]"
-                        : "border-transparent text-[#9299A5] hover:bg-white/[0.04] hover:text-white"
+                        : "border-transparent text-[#9299A5] hover:bg-white/4 hover:text-white"
                     }`}
                   >
                     {tab}

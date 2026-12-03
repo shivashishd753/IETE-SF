@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 const MapContent = dynamic(() => import("./MapContent"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[360px] items-center justify-center rounded-2xl bg-[#080D19] text-sm text-slate-400">
+    <div className="flex h-90 items-center justify-center rounded-2xl bg-[#080D19] text-sm text-slate-400">
       Loading map...
     </div>
   ),
