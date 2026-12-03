@@ -40,6 +40,25 @@ const clueeminati = {
   ],
 };
 
+const isoc = {
+  tagline: "The wait is finally over. Registrations are now open!",
+  about: [
+    "IETE Sprint of Code (ISoC), December Edition is officially live. Dive into the vast and beautiful world of open source, explore real-world repositories, fix bugs, build features and collaborate with developers from across the community.",
+    "This is your chance to sharpen your skills, build your GitHub profile, gain practical development experience and make meaningful contributions.",
+    "Whether you're a beginner or an experienced developer, there's a place for you in this sprint.",
+  ],
+  highlights: [
+    "Explore real-world open source repositories",
+    "Fix bugs and build features",
+    "Collaborate with developers from across the community",
+    "Build your GitHub profile with meaningful contributions",
+    "Open to beginners and experienced developers alike",
+  ],
+  info: {
+    edition: "December Edition",
+  },
+};
+
 const eventDetails = {
   "Minefield Rescue": {
     tagline:
@@ -247,6 +266,13 @@ const eventDetails = {
       "Hosted by the IETE Students' Forum, BIT Sindri",
     ],
   },
+
+  "IETE Sprint of Code": isoc,
+  "IETE Sprint of Code (ISoC)": isoc,
+  "IETE Sprint of Code December Edition": isoc,
+  "Sprint of Code": isoc,
+  ISoC: isoc,
+  "ISoC December Edition": isoc,
 
   Nexus: nexus,
   "Nexus 3.0": nexus,
