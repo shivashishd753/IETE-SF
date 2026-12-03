@@ -826,7 +826,7 @@ export default function WeeklyCube() {
       `}</style>
 
       {/* STICKY STAGE */}
-      <div className="sticky top-[138px] flex h-[calc(100svh-138px)] flex-col items-center justify-center overflow-hidden px-5">
+      <div className="sticky top-34.5 flex h-[calc(100svh-138px)] flex-col items-center justify-center overflow-hidden px-5">
         <TechBackground />
 
         {/* soft accent glow behind the cube (three layers cross-fade; cheap) */}
@@ -845,7 +845,7 @@ export default function WeeklyCube() {
 
         {/* ---------- HOVER BACKDROP (confined to the stage) ---------- */}
         <div
-          className="pointer-events-none absolute inset-0 z-[1]"
+          className="pointer-events-none absolute inset-0 z-1"
           style={{
             maskImage:
               "linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%)",
@@ -1051,7 +1051,7 @@ export default function WeeklyCube() {
 
   {/* Main headline */}
   <h2
-    className="mt-7 max-w-[460px] text-balance text-[2.1rem] font-bold leading-[1.12] tracking-[-0.045em] sm:text-[2.8rem] md:text-[3.1rem]"
+    className="mt-7 max-w-115 text-balance text-[2.1rem] font-bold leading-[1.12] tracking-[-0.045em] sm:text-[2.8rem] md:text-[3.1rem]"
     style={{
       color: "#F8FAFC",
       fontFamily: "'Space Grotesk', 'Manrope', sans-serif",
@@ -1061,7 +1061,7 @@ export default function WeeklyCube() {
   </h2>
 
   {/* Description */}
-  <p className="mt-6 max-w-[420px] text-pretty text-[13px] font-normal leading-[1.75] tracking-[0.01em] text-slate-300/90 sm:text-[15px] sm:leading-[1.8]">
+  <p className="mt-6 max-w-105 text-pretty text-[13px] font-normal leading-[1.75] tracking-[0.01em] text-slate-300/90 sm:text-[15px] sm:leading-[1.8]">
     {segment.description}
   </p>
 

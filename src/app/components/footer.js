@@ -68,7 +68,7 @@ export default function Footer() {
     <footer className="iete-footer">
       <div className="iete-footer-glow" />
 
-      <div className="relative z-10 mx-auto max-w-[1450px] px-6 sm:px-10 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-362.5 px-6 sm:px-10 lg:px-12">
         {/* Brand and social links */}
         <div className="iete-footer-top">
           <a

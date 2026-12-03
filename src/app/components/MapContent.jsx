@@ -31,7 +31,7 @@ export default function MapContent() {
   const position = [23.6547, 86.4737];
 
   return (
-    <div className="h-[360px] w-full overflow-hidden">
+    <div className="h-90 w-full overflow-hidden">
       <MapContainer
         center={position}
         zoom={16}

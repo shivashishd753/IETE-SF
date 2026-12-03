@@ -494,7 +494,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="fixed left-1/2 top-3 z-50 mt-3 flex min-h-[88px] w-[calc(100%-32px)] max-w-[1450px] -translate-x-1/2 items-center justify-between rounded-[24px] border border-white/[0.13] bg-[#080B12]/75 px-5 py-4 shadow-[0_8px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl lg:px-8">
+    <nav className="fixed left-1/2 top-3 z-50 mt-3 flex min-h-22 w-[calc(100%-32px)] max-w-362.5 -translate-x-1/2 items-center justify-between rounded-3xl border border-white/13 bg-[#080B12]/75 px-5 py-4 shadow-[0_8px_40px_rgba(0,0,0,0.18)] backdrop-blur-2xl lg:px-8">
 
       {/* Logo: tap for Home, hold for 5 seconds for Login */}
       <button
@@ -512,7 +512,7 @@ export default function Navbar() {
           src="/logo.svg"
           alt="IETE-SF"
           draggable={false}
-className="h-[68px] w-[68px] select-none object-contain drop-shadow-[0_0_10px_rgba(96,165,250,0.22)] transition-transform duration-300 hover:scale-105"
+className="h-17 w-17 select-none object-contain drop-shadow-[0_0_10px_rgba(96,165,250,0.22)] transition-transform duration-300 hover:scale-105"
         />
       </button>
 
@@ -542,7 +542,7 @@ className="h-[68px] w-[68px] select-none object-contain drop-shadow-[0_0_10px_rg
           onClick={() => setMenuOpen((open) => !open)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
-          className="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-lg text-white transition hover:border-cyan-300/40 hover:text-cyan-300"
+          className="rounded-xl border border-white/15 bg-white/4 px-4 py-3 text-lg text-white transition hover:border-cyan-300/40 hover:text-cyan-300"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
