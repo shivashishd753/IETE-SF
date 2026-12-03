@@ -5,6 +5,7 @@ import Image from "next/image";
 
 export default function HeroOverlay() {
   const [visible, setVisible] = useState(false);
+  const [actionsVisible, setActionsVisible] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => setVisible(true), 850);
@@ -12,8 +13,20 @@ export default function HeroOverlay() {
   }, []);
 
   return (
-    <div className="hero-overlay" data-visible={visible}>
-      <div className="hero-logo-stage" aria-label="IETE Students’ Forum, BIT Sindri">
+    <div
+      className="hero-overlay"
+      data-visible={visible}
+      data-actions-visible={actionsVisible}
+    >
+      <div
+        className="hero-logo-stage"
+        aria-label="IETE Students’ Forum, BIT Sindri"
+        onTransitionEnd={(event) => {
+          if (event.target === event.currentTarget && event.propertyName === "opacity") {
+            setActionsVisible(true);
+          }
+        }}
+      >
         <span className="hero-logo-orbit hero-logo-orbit-one" aria-hidden="true" />
         <span className="hero-logo-orbit hero-logo-orbit-two" aria-hidden="true" />
         <span className="hero-logo-platform" aria-hidden="true" />
