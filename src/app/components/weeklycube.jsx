@@ -516,32 +516,33 @@ const MEDIA = {
 const segments = [
   {
     number: "01",
-    eyebrow: "INNOVENTURE",
-    title: "Ideas into impact.",
+    eyebrow: "INNOVENTURES",
+    title: "Innovation, built to scale.",
     description:
-      "A space to explore technology, build skills, and turn curiosity into action.",
+      "Innoventures explores how technological breakthroughs grow into scalable startups and sustainable business models. Through real-world case studies, it builds strategic and market awareness to turn innovation into economic value.",
     accent: "#38BDF8",
     art: "network",
   },
   {
     number: "02",
-    eyebrow: "INNOTECH",
-    title: "Make things happen.",
+    eyebrow: "TECH IN ACTION",
+    title: "Engineering in the real world.",
     description:
-      "Work together on hands-on experiences, technical sessions, and ambitious projects.",
-    accent: "#A78BFA",
-    art: "chip",
+      "Tech in Action spotlights the real-world deployment of modern engineering. It showcases live systems and industrial applications solving societal challenges, demonstrating the practical impact of applied technology in everyday life.",
+    accent: "#2DD4BF",
+    art: "code",
   },
   {
     number: "03",
-    eyebrow: "TECH IN ACTION",
-    title: "Build what's next.",
+    eyebrow: "INNOTECH",
+    title: "Theory into innovation.",
     description:
-      "Meet people, sharpen your skills, and bring your ideas into the real world.",
-    accent: "#34D399",
-    art: "code",
+      "InnoTech connects classroom theory with practical innovation. It simplifies electronics and software concepts and inspires students to design and prototype original solutions.",
+    accent: "#A78BFA",
+    art: "chip",
   },
 ];
+
 
 /* Scattered posters: [left %, top %, width factor, rotation deg] */
 const POSTERS = [
@@ -1032,56 +1033,47 @@ export default function WeeklyCube() {
                     />
                   ))}
 
-                  {/* content */}
-                  <div className="relative flex h-full w-full flex-col items-center justify-center px-7 py-10 text-center sm:px-12">
-                    <div
-                      className="mb-7 grid h-[56px] w-[56px] place-items-center rounded-md border bg-white/[0.03]"
-                      style={{
-                        borderColor: `${segment.accent}55`,
-                        boxShadow: `inset 0 0 16px ${segment.accent}1A`,
-                      }}
-                    >
-                      <span
-                        className="text-lg font-medium tabular-nums tracking-wider"
-                        style={{ color: segment.accent }}
-                      >
-                        {segment.number}
-                      </span>
-                    </div>
+                
+{/* content */}
+<div className="relative flex h-full w-full flex-col items-center justify-center px-7 py-10 text-center sm:px-12">
 
-                    <p
-                      className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] sm:text-xs"
-                      style={{ color: segment.accent }}
-                    >
-                      <span
-                        className="h-px w-6"
-                        style={{ background: `linear-gradient(90deg, transparent, ${segment.accent})` }}
-                      />
-                      {segment.eyebrow}
-                      <span
-                        className="h-px w-6"
-                        style={{ background: `linear-gradient(270deg, transparent, ${segment.accent})` }}
-                      />
-                    </p>
+  {/* Section heading */}
+  <p
+    className="text-xl font-bold uppercase tracking-[0.16em] sm:text-2xl"
+    style={{
+      color: segment.accent,
+      fontFamily: "'Space Grotesk', 'Manrope', sans-serif",
+      textShadow: `0 0 24px ${segment.accent}35`,
+    }}
+  >
+    {segment.eyebrow}
+  </p>
 
-                    <h2
-                      className="mt-5 max-w-[460px] text-balance bg-gradient-to-b from-white via-white to-slate-400 bg-clip-text text-4xl font-semibold leading-[1.02] tracking-[-0.045em] text-transparent sm:text-[3.4rem]"
-                      style={{ WebkitTextFillColor: "transparent" }}
-                    >
-                      {segment.title}
-                    </h2>
+  {/* Main headline */}
+  <h2
+    className="mt-7 max-w-[460px] text-balance text-[2.1rem] font-bold leading-[1.12] tracking-[-0.045em] sm:text-[2.8rem] md:text-[3.1rem]"
+    style={{
+      color: "#F8FAFC",
+      fontFamily: "'Space Grotesk', 'Manrope', sans-serif",
+    }}
+  >
+    {segment.title}
+  </h2>
 
-                    <p className="mt-6 max-w-[360px] text-pretty text-sm font-normal leading-6 tracking-[0.005em] text-slate-300/85 sm:text-[15px] sm:leading-7">
-                      {segment.description}
-                    </p>
+  {/* Description */}
+  <p className="mt-6 max-w-[420px] text-pretty text-[13px] font-normal leading-[1.75] tracking-[0.01em] text-slate-300/90 sm:text-[15px] sm:leading-[1.8]">
+    {segment.description}
+  </p>
 
-                    <div
-                      className="mt-8 h-px w-20"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${segment.accent}, transparent)`,
-                      }}
-                    />
-                  </div>
+  {/* Accent divider */}
+  <div
+    className="mt-8 h-px w-24"
+    style={{
+      background: `linear-gradient(90deg, transparent, ${segment.accent}, transparent)`,
+    }}
+  />
+</div>
+
 
                   {/* depth shading as the face rotates away (updated via ref) */}
                   <div
