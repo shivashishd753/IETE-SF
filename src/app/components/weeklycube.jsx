@@ -866,7 +866,7 @@ export default function WeeklyCube() {
             src={MEDIA.innotech}
             muted
             loop
-            autoPlay
+            // autoPlay
             playsInline
             preload="auto"
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-200 ${
