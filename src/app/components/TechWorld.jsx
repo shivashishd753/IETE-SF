@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import * as THREE from "three";
@@ -283,15 +283,48 @@ function Scene({ speed }) {
 }
 
 /* ─── MAIN EXPORT ─── */
+
 export default function TechWorld() {
   const speed = 12;
 
+  const containerRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 768px)");
+
+    const updateDevice = () => {
+      setIsMobile(mediaQuery.matches);
+    };
+
+    updateDevice();
+    mediaQuery.addEventListener("change", updateDevice);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { rootMargin: "100px" }
+    );
+
+    const element = containerRef.current;
+
+    if (element) observer.observe(element);
+
+    return () => {
+      mediaQuery.removeEventListener("change", updateDevice);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="techworld-canvas-wrap">
+    <div ref={containerRef} className="techworld-canvas-wrap">
       <Canvas
         camera={{ position: [0, 25, 5], fov: 60, near: 0.1, far: 150 }}
         gl={{ antialias: true, alpha: true }}
-        dpr={[1, 1.5]}
+        dpr={isMobile ? 1 : [1, 1.5]}
+        frameloop={isVisible ? "always" : "never"}
         style={{ background: "transparent" }}
       >
         <Scene speed={speed} />
