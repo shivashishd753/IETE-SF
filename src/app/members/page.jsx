@@ -36,61 +36,41 @@ import {
 /* ------------------------------------------------------------------ */
 
 const directors = [
-  { name: "Adarsh Kumar", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/Adarsh.jpg", linkedin: "https://www.linkedin.com/in/adarsh-kumar-abb0a3259/" },
-  { name: "Kumar Shaswat", role: "Board of Directors", branch: "Electronics and Communication", image: "/Images/sashwat.jpeg", linkedin: "https://www.linkedin.com/in/kumar-shaswat-3a252a35a/" },
-  { name: "Simran", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/simran.jpeg", linkedin: "https://www.linkedin.com/in/simran-bb9338258/" },
-  { name: "Shivam Singh", role: "Board of Directors", branch: "Mechanical Engineering", image: "/Images/Shivam1.jpeg", linkedin: "" },
-  { name: "Anshika Mishra", role: "Board of Directors", branch: "Metallurgical Engineering", image: "/Images/Anshika.jpeg", linkedin: "https://www.linkedin.com/in/anshika-mishra-2a7641257/" },
-  { name: "Sashi Shekhar Singh", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/Sashi_s.jpeg", linkedin: "https://www.linkedin.com/in/shashi-shkr/" },
-  { name: "Anjali Singh", role: "Board of Directors", branch: "Prod. & Ind. Engineering", image: "/Images/Anjali1.jpg", linkedin: "https://www.linkedin.com/in/anjali-singh-58a58b257/" },
-  { name: "Aquib Aftab", role: "Board of Directors", branch: "Computer Science Engineering", image: "/Images/Aquib.jpg", linkedin: "https://www.linkedin.com/in/aquib-aftab-65917b252/" },
-  { name: "Rudranil Ganguly", role: "Board of Directors", branch: "Chemical Engineering", image: "/Images/Rudra.jpg", linkedin: "https://www.linkedin.com/in/rudranil-ganguly-305411254/" },
-  { name: "Kumar Mayank", role: "Board of Directors", branch: "Mechanical Engineering", image: "/Images/Mayank1.jpeg", linkedin: "https://www.linkedin.com/in/kumar-mayank-410660221/" },
-  { name: "Rahul Kr. Das", role: "Board of Directors", branch: "Electronics and Communication", image: "/Images/Rahul.jpg", linkedin: "https://www.linkedin.com/404/" },
-  { name: "Deepti Kumari", role: "Board of Directors", branch: "Chemical Engineering", image: "/Images/Deepti.jpeg", linkedin: "https://www.linkedin.com/in/deepti-kumari-482049258/" },
-  { name: "Puspam Jha", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/Puspam.png", linkedin: "https://www.linkedin.com/in/puspam-jha/" },
-  { name: "Faizan Ahmad", role: "Board of Directors", branch: "Information Technology", image: "/Images/1.jpg", linkedin: "https://www.linkedin.com/in/faizan-ahmad-full-stack/" },
-  { name: "Sonali Gorai", role: "Board of Directors", branch: "Electronics and Communication", image: "/Images/sonali.png", linkedin: "https://www.linkedin.com/in/sonali-gorai-b0a631264/" },
+  { name: "Aditya Raj", role: "Board of Directors", branch: "Mechanical Engineering", image: "/Images/aditya.jpeg", linkedin: "https://www.linkedin.com/in/aditya-raj-461a31274/" },
+  { name: "Amit Gupta", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/amit.jpeg", linkedin: "https://www.linkedin.com/in/amitkrgupta31/" },
+  { name: "Rishita Raj", role: "Board of Directors", branch: "Information Technology", image: "/Images/rishita.jpg", linkedin: "https://www.linkedin.com/in/rishita-raj-836b13290/" },
+  { name: "Ayush Bhagat", role: "Board of Directors", branch: "Civil Engineering", image: "/Images/ab.jpg", linkedin: "https://www.linkedin.com/in/ayush-k-bhagat/" },
+  { name: "Kashish Kumari", role: "Board of Directors", branch: "Chemical Engineering", image: "/Images/kashish.jpeg", linkedin: "https://www.linkedin.com/in/kashish-kumari-898771327/" },
+  { name: "Roushan Raj", role: "Board of Directors", branch: "Computer Science Engineering", image: "/Images/roushan.jpeg", linkedin: "https://www.linkedin.com/in/roushan-raj-cmd007/" },
+  { name: "Punam Kumari", role: "Board of Directors", branch: "Electronics and Communication", image: "/Images/punam.jpeg", linkedin: "https://www.linkedin.com/in/punam-kumari-b17b0a282/" },
+  { name: "Neeraj Kachhap", role: "Board of Directors", branch: "Electronics and Communication", image: "/Images/neeraj.jpeg", linkedin: "https://www.linkedin.com/in/neeraj-kachhap-081911303/" },
+  { name: "Aakriti Paul", role: "Board of Directors", branch: "Chemical Engineering", image: "/Images/aakriti.jpeg", linkedin: "https://www.linkedin.com/in/aakriti-paul-04626a316/" },
+  { name: "Sakshee Dubey", role: "Board of Directors", branch: "Computer Science Engineering", image: "/Images/sakshee.jpg", linkedin: "https://www.linkedin.com/in/sakshee-dubey-0b3459291/" },
+  { name: "Abhishek Prasad", role: "Board of Directors", branch: "Mechanical Engineering", image: "/Images/abishek.jpg", linkedin: "https://www.linkedin.com/404/" },
+  { name: "Anukriti Kumari", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/Anukriti.jpg", linkedin: "https://www.linkedin.com/in/anukriti-kumari-bb5625290/" },
+  { name: "Ankit Yadav", role: "Board of Directors", branch: "Information Technology", image: "/Images/ankit.jpeg", linkedin: "https://www.linkedin.com/in/ankit-yadav-b95a35290/" },
+  { name: "Vishnu Singh", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/vishnu.jpg", linkedin: "https://www.linkedin.com/404/" },
+  { name: "Warsha Karketta", role: "Board of Directors", branch: "Electrical Engineering", image: "/Images/warsha.jpeg", linkedin: "https://www.linkedin.com/in/warsha840/" },
 ];
 
 const OBearers = [
-  { name: "Aditya Raj", role: "Chairperson", branch: "Mechanical Engineering", image: "/Images/aditya.jpeg", linkedin: "https://www.linkedin.com/in/aditya-raj-461a31274/" },
-  { name: "Amit Gupta", role: "General Secretary", branch: "Electrical Engineering", image: "/Images/amit.jpeg", linkedin: "https://www.linkedin.com/in/amitkrgupta31/" },
-  { name: "Rishita Raj", role: "Vice Chairperson", branch: "Information Technology", image: "/Images/rishita.jpg", linkedin: "https://www.linkedin.com/in/rishita-raj-836b13290/" },
-  { name: "Ayush Bhagat", role: "Vice Chairperson", branch: "Civil Engineering", image: "/Images/ab.jpg", linkedin: "https://www.linkedin.com/in/ayush-k-bhagat/" },
-  { name: "Kashish Kumari", role: "Joint Secretary", branch: "Chemical Engineering", image: "/Images/kashish.jpeg", linkedin: "https://www.linkedin.com/in/kashish-kumari-898771327/" },
-  { name: "Roushan Raj", role: "Technical Head", branch: "Computer Science Engineering", image: "/Images/roushan.jpeg", linkedin: "https://www.linkedin.com/in/roushan-raj-cmd007/" },
-  { name: "Punam Kumari", role: "Technical Secretary", branch: "Electronics and Communication", image: "/Images/punam.jpeg", linkedin: "https://www.linkedin.com/in/punam-kumari-b17b0a282/" },
-  { name: "Neeraj Kachhap", role: "Event Management Head", branch: "Electronics and Communication", image: "/Images/neeraj.jpeg", linkedin: "https://www.linkedin.com/in/neeraj-kachhap-081911303/" },
-  { name: "Aakriti Paul", role: "Creative and Design Head", branch: "Chemical Engineering", image: "/Images/aakriti.jpeg", linkedin: "https://www.linkedin.com/in/aakriti-paul-04626a316/" },
-  { name: "Sakshee Dubey", role: "Head of Alumni Affairs", branch: "Computer Science Engineering", image: "/Images/sakshee.jpg", linkedin: "https://www.linkedin.com/in/sakshee-dubey-0b3459291/" },
-  { name: "Abhishek Prasad", role: "Treasurer and Sponsorship Head", branch: "Mechanical Engineering", image: "/Images/abishek.jpg", linkedin: "https://www.linkedin.com/404/" },
-  { name: "Anukriti Kumari", role: "Joint Treasurer", branch: "Electrical Engineering", image: "/Images/Anukriti.jpg", linkedin: "https://www.linkedin.com/in/anukriti-kumari-bb5625290/" },
-  { name: "Ankit Yadav", role: "Media and Marketing Head", branch: "Information Technology", image: "/Images/ankit.jpeg", linkedin: "https://www.linkedin.com/in/ankit-yadav-b95a35290/" },
-  { name: "Vishnu Singh", role: "Public Relation Officer", branch: "Electrical Engineering", image: "/Images/vishnu.jpg", linkedin: "https://www.linkedin.com/404/" },
-  { name: "Warsha Karketta", role: "Public Relation Officer", branch: "Electrical Engineering", image: "/Images/warsha.jpeg", linkedin: "https://www.linkedin.com/in/warsha840/" },
+  { name: "Harsh Ranjan", role: "Chairperson", branch: "Electrical Engineering", image: "/Images/ranjan.jpg", linkedin: "https://www.linkedin.com/in/harsh-ranjan-7704a0340/" },
+  { name: "Kunal Singh Marwaha", role: "General Secretary", branch: "Electronics and Communication", image: "/Images/kunal.jpeg", linkedin: "https://www.linkedin.com/in/kunal-singh-marwaha/" },
+  { name: "Madhu Kumari", role: "Vice Chairperson", branch: "Civil Engineering", image: "/Images/madhu.jpg", linkedin: "https://www.linkedin.com/in/madhu-mishra-971644335/" },
+  { name: "Kumar Aditya", role: "Vice Chairperson", branch: "Electrical Engineering", image: "/Images/kaditya.jpeg", linkedin: "https://www.linkedin.com/in/kumar-aditya-b60b2a344/" },
+  { name: "Palak Kumari Agarwal", role: "Joint Secretary", branch: "Electronics and Communication", image: "/Images/palak.jpeg", linkedin: "https://www.linkedin.com/in/palak-kumari-agarwal-ab9229317/" },
+  { name: "Akash Verma", role: "Technical Head", branch: "Information Technology", image: "/Images/akash1.jpg", linkedin: "https://www.linkedin.com/in/akash-verma-94191b331/" },
+  { name: "Rimisha Kumari", role: "Technical Secretary", branch: "Information Technology", image: "/Images/rimisha.png", linkedin: "https://www.linkedin.com/in/rimisha-kumari-67a2ba334/" },
+  { name: "Anish Gupta", role: "Event Management Head", branch: "Chemical Engineering", image: "/Images/anish.jpg", linkedin: "https://www.linkedin.com/in/anish-kumar-gupta-800a3b374/" },
+  { name: "Gautam Kumar", role: "Creative and Design Head", branch: "Electrical Engineering", image: "/Images/gautam.jpg", linkedin: "https://www.linkedin.com/404/" },
+  { name: "Mithi Jha", role: "Head of Alumni Affairs", branch: "Electrical Engineering", image: "/Images/mithi.jpg", linkedin: "https://www.linkedin.com/in/mithi-jha-699b71288/" },
+  { name: "Aryan Raj", role: "Treasurer and Sponsorship Head", branch: "Information Technology", image: "/Images/aryan.jpg", linkedin: "https://www.linkedin.com/in/meetaryan/" },
+  { name: "Shashank Gupta", role: "Joint Treasurer", branch: "Mechanical Engineering", image: "/Images/shashank.jpg", linkedin: "https://www.linkedin.com/in/shashank-gupta-230489338/" },
+  { name: "Madhulika Kumari", role: "Media and Marketing Head", branch: "Electronics and Communication", image: "/Images/madhulika.jpg", linkedin: "https://www.linkedin.com/in/madhulika-kumari-70abb1345/" },
+  { name: "Bhumi Agarwal", role: "Public Relations Officer", branch: "Chemical Engineering", image: "/Images/bhumi.jpg", linkedin: "https://www.linkedin.com/in/bhumi-agarwal-b315a1334/" },
 ];
 
 const nextGen = [
-  { name: "Akash Verma", branch: "Information Technology", image: "/Images/akash1.jpg", linkedin: "https://www.linkedin.com/in/akash-verma-94191b331/" },
-  { name: "Anish Gupta", branch: "Chemical Engineering", image: "/Images/anish.jpg", linkedin: "https://www.linkedin.com/in/anish-kumar-gupta-800a3b374/" },
-  { name: "Aryan Raj", branch: "Information Technology", image: "/Images/aryan.jpg", linkedin: "https://www.linkedin.com/in/meetaryan/" },
-  { name: "Bhumi Agarwal", branch: "Chemical Engineering", image: "/Images/bhumi.jpg", linkedin: "https://www.linkedin.com/in/bhumi-agarwal-b315a1334/" },
-  { name: "Gautam Kumar", branch: "Electrical Engineering", image: "/Images/gautam.jpg", linkedin: "https://www.linkedin.com/404/" },
-  { name: "Harsh Ranjan", branch: "Electrical Engineering", image: "/Images/ranjan.jpg", linkedin: "https://www.linkedin.com/in/harsh-ranjan-7704a0340/" },
-  { name: "Kumar Aditya", branch: "Electrical Engineering", image: "/Images/kaditya.jpeg", linkedin: "https://www.linkedin.com/in/kumar-aditya-b60b2a344/" },
-  { name: "Kunal Singh Marwaha", branch: "Electronics and Communication", image: "/Images/kunal.jpeg", linkedin: "https://www.linkedin.com/in/kunal-singh-marwaha/" },
-  { name: "Madhu Kumari", branch: "Civil Engineering", image: "/Images/madhu.jpg", linkedin: "https://www.linkedin.com/in/madhu-mishra-971644335/" },
-  { name: "Madhulika Kumari", branch: "Electronics and Communication", image: "/Images/madhulika.jpg", linkedin: "https://www.linkedin.com/in/madhulika-kumari-70abb1345/" },
-  { name: "Mithi Jha", branch: "Electrical Engineering", image: "/Images/mithi.jpg", linkedin: "https://www.linkedin.com/in/mithi-jha-699b71288/" },
-  { name: "Palak Kumari Agarwal", branch: "Electronics and Communication", image: "/Images/palak.jpeg", linkedin: "https://www.linkedin.com/in/palak-kumari-agarwal-ab9229317/" },
-  { name: "Rimisha Kumari", branch: "Information Technology", image: "/Images/rimisha.png", linkedin: "https://www.linkedin.com/in/rimisha-kumari-67a2ba334/" },
-  { name: "Shashank Gupta", branch: "Mechanical Engineering", image: "/Images/shashank.jpg", linkedin: "https://www.linkedin.com/in/shashank-gupta-230489338/" },
-];
-
-// Kept for later (the 2k25 batch was commented out in the original page).
-// eslint-disable-next-line no-unused-vars
-const nextGen2 = [
   { name: "Angel Priya", branch: "Metallurgical Engineering", image: "/Images/angel.png", linkedin: "https://www.linkedin.com/in/angel-p-a86374372/" },
   { name: "Ankit Kumar", branch: "Electrical Engineering", image: "/Images/ankit.png", linkedin: "https://www.linkedin.com/in/ankit-kumar-863260231/" },
   { name: "Ayushman Parashar", branch: "Chemical Engineering", image: "/Images/ayushman.png", linkedin: "https://www.linkedin.com/in/ayushman-parashar-615524385/" },
@@ -1286,13 +1266,6 @@ export default function MembersPage() {
         description="The future of innovation"
         members={nextGen}
       />
-
-      {/* <MemberDrum
-        id="next-gen2"
-        title="Next Gen"
-        description="The future of innovation"
-        members={nextGen2}
-      /> */}
 
       <Footer />
     </main>
